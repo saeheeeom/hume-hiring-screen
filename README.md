@@ -1,6 +1,6 @@
 # Spoken-English hiring screen on Hume's Audio Decision API
 
-**App:** https://saeheeeom.github.io/hume-hiring-screen/ · **Video:** [video URL]
+**App:** https://saeheeeom.github.io/hume-hiring-screen/ · **Video:** [OneDrive link](https://gtvault-my.sharepoint.com/:v:/g/personal/seom35_gatech_edu/IQDHg1SUKZhLRZ5YvEcebt-xAacIy6V5oM5VnQijfYYlppI?e=2JpHyW)
 
 ## The buyer and the decision
 
