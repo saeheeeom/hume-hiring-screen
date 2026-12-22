@@ -1,6 +1,6 @@
 # Spoken-English hiring screen on Hume's Audio Decision API
 
-**App:** [app URL] · **Video:** [video URL]
+**App:** https://saeheeeom.github.io/hume-hiring-screen/ · **Video:** [video URL]
 
 ## The buyer and the decision
 
@@ -105,7 +105,9 @@ Three views:
 2. **Add applicant (upload & ask).** Record or upload a file and get every answer's probabilities.
 3. **Accuracy (agreement).** My labels next to the model's, with the disagreements listed first.
 
-Everything except a live upload is served from the cached responses in `data/results/`, so the app keeps working after the API key is disabled. Without a key, Add applicant still shows the stored results for the 34 applicants.
+Everything except a live upload is served from the cached responses in `data/results/`, so the app keeps working after the API key is disabled. Without a key, Add applicant still records or uploads, shows the exact request it would send to Hume, and opens the stored results for the 34 applicants.
+
+The hosted app is a static copy of the same page on GitHub Pages, built by [scripts/build_static.py](scripts/build_static.py): it writes `index.html` and the API's answers as files in `data/app/`. Live scoring needs the server below and a key.
 
 ## Running it
 
@@ -134,6 +136,7 @@ uv run python -m triage.saa_run span       # timestamps, review applicants only
 | Path | What |
 |---|---|
 | `app/` | The app: FastAPI server and one HTML page |
+| `index.html`, `data/app/` | Static copy for GitHub Pages (generated) |
 | `triage/saa_run.py` | Questions, context and the Hume calls |
 | `triage/saa_agreement.py` | Business rule, agreement metrics, results table |
 | `triage/saa_build.py` | How the 34 speakers were picked from the archive |

@@ -130,6 +130,11 @@ td .play { width: 38px; height: 38px; font-size: 12px; }
 </main>
 <script>
 const $ = (s, el = document) => el.querySelector(s);
+/* Static copy (GitHub Pages): data comes from files exported by scripts/build_static.py */
+const STATIC = document.querySelector('meta[name="static-data"]')?.content;
+const api = u => !STATIC ? u : u === "/api/config" ? STATIC + "config.json" : u === "/api/queue" ? STATIC + "queue.json"
+  : u === "/api/agreement" ? STATIC + "agreement.json" : STATIC + u.replace("/api/sample/", "sample/") + ".json";
+const audioUrl = id => STATIC ? `data/clips/saa/${id}.mp3` : `/audio/${id}`;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const five = v => (v + 1).toFixed(1);  // Hume level 0..4 shown as 1..5
 const name = id => `Applicant ${Number(id.split("_")[1])}`;
@@ -143,7 +148,7 @@ const DEC = JSON.parse(localStorage.getItem(KEY) || "{}");
 function play(id, btn) {
   if (player.dataset.id === id && !player.paused) { player.pause(); btn.classList.remove("on"); btn.textContent = "▶"; return; }
   document.querySelectorAll(".play.on").forEach(b => { b.classList.remove("on"); b.textContent = "▶"; });
-  player.src = `/audio/${id}`; player.dataset.id = id; player.play();
+  player.src = audioUrl(id); player.dataset.id = id; player.play();
   btn.classList.add("on"); btn.textContent = "❚❚";
   player.onended = () => { btn.classList.remove("on"); btn.textContent = "▶"; };
 }
@@ -189,7 +194,7 @@ function renderQueue() {
 /* ---------- Add applicant ---------- */
 const PASSAGES = [];
 function renderAdd() {
-  const off = CFG.live ? "" : "disabled";
+  const off = "";
   PASSAGES.push(QUEUE[0].script,
     "Thank you for calling. My name is Sam, and I'll be helping you today. Can I start with the email address on your account? Thanks. I can see the order you placed on the twelfth. It shipped yesterday and should arrive by Friday.",
     "I'm sorry the charge was higher than you expected. Let me walk you through it. The first amount is your monthly plan. The second is a one-time fee for the new phone. If you'd like, I can set up a reminder before your next bill.");
@@ -207,7 +212,7 @@ function renderAdd() {
         </div>
         <audio id="prev" controls hidden></audio>
         <div class="line"><button class="btn dark" id="go" style="width:100%" ${off}>Get result</button></div>
-        <div class="err" id="err">${CFG.live ? "" : "Live scoring is off for this demo. Pick a past applicant on the right."}</div>
+        <div class="err" id="err"></div>
       </div>
       <div>
         <div class="card pad" id="result"><div class="result sub" style="padding:40px 10px">The result shows here.</div></div>
@@ -218,9 +223,9 @@ function renderAdd() {
   let i = 0; const next = () => { $("#s").value = PASSAGES[i++ % PASSAGES.length]; fitPassage(); }; next();
   $("#s").oninput = fitPassage; addEventListener("resize", fitPassage);
   $("#next").onclick = next;
-  $("#pick").onchange = async e => { if (e.target.value) showResult(await (await fetch(`/api/sample/${e.target.value}`)).json()); };
+  $("#pick").onchange = async e => { if (e.target.value) showResult(await (await fetch(api(`/api/sample/${e.target.value}`))).json()); };
   $("#f").onchange = e => { const f = e.target.files[0]; if (f) { FILE = f; const p = $("#prev"); p.src = URL.createObjectURL(f); p.hidden = false; } };
-  if (CFG.live) { $("#rec").onclick = toggleRec; $("#go").onclick = submit; }
+  $("#rec").onclick = toggleRec; $("#go").onclick = submit;
 }
 function showResult(r) {
   const adv = r.decision === "ADVANCE", s = r.signals;
@@ -234,7 +239,20 @@ function showResult(r) {
         <div><b>${Math.round(s.mispronounced * 100)}%</b><span>of listeners hear a mispronounced word</span></div>
         <div><b>${Math.round(s.hesitation * 100)}%</b><span>hear pauses mid-sentence</span></div>
       </div>
-      ${r.id ? `<audio controls src="/audio/${r.id}"></audio>` : r.url ? `<audio controls src="${r.url}"></audio>` : ""}
+      ${r.id ? `<audio controls src="${audioUrl(r.id)}"></audio>` : r.url ? `<audio controls src="${r.url}"></audio>` : ""}
+    </div>`;
+}
+
+function showOffline() {
+  const esc = t => t.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const ctx = CFG.context_template.replace("<passage>", $("#s").value.trim());
+  $("#result").innerHTML = `<div class="result" style="text-align:left">
+      <div class="verdict rev" style="font-size:24px">Live scoring is off</div>
+      <div class="sub" style="margin:8px 0 18px">The Hume API key for this demo was turned off after submission, so new recordings can't be scored. Every result in this app is a real, stored Hume answer. Open a past applicant below to see one.</div>
+      <div class="label">This recording would be sent to Hume with</div>
+      <div class="sub" style="margin:6px 0 12px;white-space:pre-wrap">${esc(ctx)}</div>
+      <ol class="sub" style="margin:0;padding-left:20px">${CFG.questions.map(q => `<li>${esc(q.instructions)} <span style="opacity:.7">(${q.type === "score" ? "score 1–5" : "yes / no"})</span></li>`).join("")}</ol>
+      <audio controls src="${URL.createObjectURL(FILE)}" style="margin-top:16px"></audio>
     </div>`;
 }
 
@@ -277,6 +295,7 @@ async function submit() {
   if (REC) { $("#err").textContent = "Stop the recording first."; return; }
   if (!FILE) { $("#err").textContent = "Record or upload the applicant first."; return; }
   if (FILE.duration != null && FILE.duration < 1.5) { $("#err").textContent = "That recording is too short."; return; }
+  if (!CFG.live) return showOffline();
   const fd = new FormData(); fd.append("file", FILE); fd.append("script", $("#s").value);
   $("#go").disabled = true; $("#go").textContent = "Listening…";
   try {
@@ -319,7 +338,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   if (b.dataset.tab === "add") window.fitPassage?.();
 });
 (async () => {
-  let A; [CFG, QUEUE, A] = await Promise.all(["/api/config", "/api/queue", "/api/agreement"].map(u => fetch(u).then(r => r.json())));
+  let A; [CFG, QUEUE, A] = await Promise.all(["/api/config", "/api/queue", "/api/agreement"].map(u => fetch(api(u)).then(r => r.json())));
   ROWS = A.rows; SUM = A.summary;
   renderQueue(); renderAdd(); renderAcc();
   const t = location.hash.slice(1); if (t) document.querySelector(`nav button[data-tab="${t}"]`)?.click();

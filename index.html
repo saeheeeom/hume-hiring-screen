@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="static-data" content="data/app/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoken-English Hiring Screen · Hume Audio Decisions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fdfdfc; --surface: #ffffff; --line: #e7e5e4; --soft: #f6f4f1;
+  --text: #1b1918; --text-2: #79716b;
+  --good: #00a544; --bad: #e40014; --track: #eeebe7;
+  --edge: 0 1px 2px 1px #0000000d, 0 0 1px 0 #00000059;
+  --sans: "Inter", system-ui, sans-serif; --serif: "Newsreader", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --glow: linear-gradient(100deg, #fff3e5 0%, #ffdbdb 38%, #f7d3ec 64%, #e3cdf3 100%);
+  --fill: linear-gradient(90deg, #d1a5e9, #ffb3d5 55%, #ffd1a3);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 var(--sans); background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+header { background: var(--bg); border-bottom: 1px solid var(--line); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+.top { display: flex; align-items: center; gap: 32px; height: 68px; }
+.client { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -.01em; }
+.client .mark { width: 28px; height: 28px; border-radius: 8px; background: var(--text); color: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 18px; }
+.client small { display: block; font: 500 10px/1 var(--mono); color: var(--text-2); letter-spacing: .06em; text-transform: uppercase; margin-top: 3px; }
+nav { display: flex; gap: 6px; }
+nav button { height: 40px; padding: 0 18px; border-radius: 99px; border: 0; background: none; font: 500 15px var(--sans); color: var(--text-2); cursor: pointer; }
+nav button:hover { color: var(--text); }
+nav button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: var(--edge); }
+.powered { margin-left: auto; display: flex; align-items: center; gap: 8px; font: 500 11px var(--mono); color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.powered svg { height: 16px; width: auto; color: var(--text); }
+main { padding: 40px 0 90px; }
+h1 { font: 400 40px/1.1 var(--serif); letter-spacing: -.02em; margin: 0 0 6px; }
+h2 { font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin: 32px 0 12px; }
+.sub { color: var(--text-2); font-size: 14px; }
+.card { background: var(--surface); border-radius: 18px; padding: 6px 22px; margin-bottom: 16px; box-shadow: var(--edge); }
+.card.pad { padding: 24px 26px; }
+.hero { background: var(--glow); border-radius: 22px; padding: 34px 34px 30px; }
+.hero .kicker { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #57534d; }
+.btn { height: 46px; padding: 0 24px; border-radius: 99px; font: 500 16px var(--sans); cursor: pointer; border: 0; background: var(--surface); color: var(--text); box-shadow: var(--edge); transition: transform .1s, background .15s; }
+.btn:hover { background: var(--soft); } .btn:active { transform: scale(.98); }
+.btn.dark { background: var(--text); color: #fff; box-shadow: none; } .btn.dark:hover { background: #2e2e2d; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.play { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--soft); color: var(--text); font-size: 14px; cursor: pointer; flex: none; transition: background .15s; }
+.play:hover { background: var(--line); }
+.play.on { background: var(--text); color: #fff; }
+.row { display: flex; align-items: center; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.who { width: 130px; flex: none; }
+.who b { display: block; font-weight: 600; }
+.score { display: flex; align-items: center; gap: 12px; min-width: 120px; }
+.bar { flex: 1; height: 10px; background: var(--track); border-radius: 99px; position: relative; }
+.bar span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--fill); border-radius: 99px; }
+.bar i { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--text); opacity: .35; border-radius: 1px; }
+.score .n { width: 34px; text-align: right; font: 500 15px var(--mono); }
+.scol { flex: 1; min-width: 120px; }
+.hint2 { font-size: 13px; color: #57534d; margin-top: 6px; }
+.colhead { display: flex; gap: 18px; padding: 16px 0 6px; border-bottom: 1px solid var(--line); font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); }
+.ch-who { margin-left: 64px; width: 130px; flex: none; }
+.ch-score { flex: 1; display: flex; gap: 18px; flex-wrap: wrap; }
+.key { display: inline-flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 12px; }
+.key i { width: 2px; height: 14px; background: var(--text); opacity: .35; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 0; text-align: left; }
+.facts div { background: #ffffffb3; border-radius: 12px; padding: 12px 14px; }
+.facts b { display: block; font: 400 26px/1.1 var(--serif); }
+.facts span { font-size: 13px; color: #57534d; }
+.acts { display: flex; gap: 10px; flex: none; }
+.done { display: flex; align-items: center; gap: 12px; flex: none; font-weight: 600; font-size: 15px; }
+.done.adv { color: var(--good); } .done.rej { color: var(--bad); }
+.link { background: none; border: 0; color: var(--text-2); font: inherit; font-size: 14px; cursor: pointer; padding: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--text); }
+.stats { display: flex; gap: 48px; margin-top: 26px; }
+.stat b { display: block; font: 400 44px/1 var(--serif); letter-spacing: -.02em; }
+.stat span { color: #57534d; font-size: 14px; }
+details > summary { cursor: pointer; font-weight: 500; padding: 18px 0; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "＋"; display: inline-block; width: 22px; color: var(--text-2); }
+details[open] > summary::before { content: "－"; }
+@media (max-width: 760px) { .row { flex-wrap: wrap; } .scol { order: 3; flex-basis: 100%; } .colhead { display: none; } .stats { gap: 26px; } .powered span { display: none; } h1 { font-size: 32px; } }
+/* add applicant */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; margin-top: 28px; }
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+.label { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+textarea { overflow: hidden; width: 100%; font: 400 19px/1.6 var(--serif); padding: 16px 18px; border: 0; border-radius: 14px; background: var(--soft); color: var(--text); resize: vertical; }
+textarea:focus, select:focus { outline: 2px solid #d1a5e9; }
+.recbtn { display: inline-flex; align-items: center; gap: 10px; }
+.recdot { width: 11px; height: 11px; border-radius: 50%; background: var(--bad); }
+.recbtn.on .recdot { border-radius: 2px; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.timer { font: 500 17px var(--mono); color: var(--text-2); }
+.line { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+.err { color: var(--bad); font-size: 14px; margin-top: 12px; }
+audio { width: 100%; margin-top: 16px; }
+.result { text-align: center; padding: 26px 10px 10px; }
+.result.glow { background: var(--glow); border-radius: 18px; }
+.verdict { font: 400 30px/1.2 var(--serif); margin: 8px 0 4px; }
+.verdict.adv { color: var(--good); }
+.big { font: 400 72px/1 var(--serif); letter-spacing: -.03em; }
+select { font: inherit; height: 46px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--surface); color: var(--text); width: 100%; box-shadow: var(--edge); margin-top: 6px; }
+/* accuracy */
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th { text-align: left; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--text-2); padding: 14px 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-family: var(--mono); }
+td .play { width: 38px; height: 38px; font-size: 12px; }
+.tag { font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 99px; white-space: nowrap; }
+.tag.adv { background: #b9f8cf; color: #0d542b; }
+.tag.rev { background: #ede9fe; color: #4b3a8a; }
+.tag.no { background: #ffdbdb; color: #8a1c1c; }
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="client"><span class="mark">A</span><span>Acme Support<small>Hiring · placeholder client</small></span></div>
+  <nav role="tablist">
+    <button role="tab" data-tab="queue" aria-selected="true">Applicants</button>
+    <button role="tab" data-tab="add" aria-selected="false">Add applicant</button>
+    <button role="tab" data-tab="acc" aria-selected="false">Accuracy</button>
+  </nav>
+  <div class="powered"><span>Powered by</span><svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 24" aria-label="Hume" focusable="false" role="img"><g clip-path="url(#clip0_3775_6360)"><path d="M1.58628 12.5801C0.353552 12.8628 -0.413558 14.0273 -0.11375 15.2754C0.169308 16.5235 1.36854 17.2563 2.58452 16.9735C3.81724 16.6908 4.5676 15.5263 4.28455 14.2782C4.00149 13.0285 2.80226 12.2973 1.58628 12.5801Z" fill="currentColor"></path><path d="M2.65085 7.87087C3.63401 8.65386 5.0158 8.52001 5.81641 7.5212C6.61533 6.52239 6.43278 5.14213 5.46636 4.35914C4.49994 3.57616 3.09971 3.70999 2.30079 4.7088C1.50186 5.70761 1.68443 7.08788 2.65085 7.87087Z" fill="currentColor"></path><path d="M8.61584 19.7028C7.46686 19.154 6.15039 19.6192 5.60102 20.7518C5.05165 21.8828 5.50053 23.1978 6.65118 23.7633C7.80017 24.3121 9.11664 23.8469 9.66601 22.7143C10.1986 21.5666 9.7665 20.2516 8.61584 19.7028Z" fill="currentColor"></path><path d="M15.5459 19.702C14.3969 20.2508 13.9464 21.5825 14.4957 22.7135C15.0451 23.8445 16.3448 24.328 17.5106 23.7625C18.6595 23.2137 19.1101 21.882 18.5607 20.751C18.0114 19.62 16.6966 19.1365 15.5459 19.702Z" fill="currentColor"></path><path d="M22.5782 12.58C21.3455 12.2973 20.163 13.0301 19.88 14.2781C19.5969 15.5262 20.3473 16.7074 21.58 16.9734C22.8127 17.2562 23.9952 16.5234 24.2783 15.2753C24.5613 14.0272 23.811 12.8627 22.5782 12.58Z" fill="currentColor"></path><path d="M21.828 7.87212C22.8112 7.08914 22.977 5.70887 22.1781 4.71006C21.3792 3.71125 19.9957 3.57908 19.0125 4.3604C18.0294 5.14338 17.8635 6.52364 18.6625 7.52245C19.4631 8.52126 20.8449 8.65344 21.828 7.87212Z" fill="currentColor"></path><path d="M12.0811 0C10.7814 0 9.81494 0.998804 9.81494 2.26363C9.81494 3.52845 10.7814 4.52727 12.0811 4.52727C13.3641 4.52727 14.3472 3.52845 14.3472 2.26363C14.3456 0.997131 13.3641 0 12.0811 0Z" fill="currentColor"></path><path d="M41.755 7.2465C39.4051 7.2465 37.6263 8.1031 36.7788 9.55698V2.59375H33.7925V20.7714H36.7788V14.1144C36.7788 12.8378 37.154 11.8039 37.9044 10.9958C38.6547 10.1877 39.601 9.78452 40.7919 9.78452C43.1904 9.78452 44.2355 11.2869 44.2355 14.1144V20.7714H47.2219V14.1144C47.2219 11.8842 46.7981 10.1727 45.9322 9.00822C45.0679 7.84378 43.6811 7.2465 41.755 7.2465Z" fill="currentColor"></path><path d="M60.2947 14.1004C60.2947 15.3937 59.9681 16.4427 59.3148 17.2357C58.6616 18.0271 57.7321 18.4152 56.5412 18.4152C54.3052 18.4152 53.3756 16.9279 53.3756 14.1004V7.44336H50.3726V14.1172C50.3726 16.2988 50.7159 17.915 51.5148 19.1263C52.3138 20.3543 53.6687 20.9683 55.5446 20.9683C57.8125 20.985 59.3953 20.2087 60.293 18.6745L60.4236 20.7742H63.2793V7.44503H60.293V14.1004H60.2947Z" fill="currentColor"></path><path d="M84.1847 7.23047C81.5736 7.23047 79.7295 8.24768 78.8652 10.1064C78.1467 8.18411 76.646 7.23047 74.3782 7.23047C71.9462 7.23047 70.4455 7.94151 69.6298 9.54095L69.4992 7.44127H66.6753V20.7704H69.6616V14.1134C69.6616 12.8051 69.9883 11.7544 70.6398 10.963C71.2763 10.1717 72.1907 9.78354 73.3481 9.78354C75.5338 9.78354 76.4483 11.2859 76.4483 14.1134V20.7704H79.4515V14.1134C79.4515 12.8051 79.7613 11.7544 80.4145 10.963C81.051 10.1717 81.9638 9.78354 83.1228 9.78354C85.3103 9.78354 86.2231 11.2859 86.2231 14.1134V20.7704H89.2094V14.1134C89.2094 11.9167 88.8828 10.3156 88.1325 9.08922C87.3654 7.87794 86.0288 7.2472 84.1847 7.23047Z" fill="currentColor"></path><path d="M99.0638 7.24609C97.1059 7.24609 95.3104 7.92536 93.9889 9.10486C92.6674 10.2844 91.835 12.0779 91.835 14.114C91.835 16.1501 92.6674 17.9436 93.9889 19.1063C95.3104 20.2858 97.1226 20.9651 99.0638 20.9651C100.451 20.9651 101.724 20.6255 102.883 19.9629C104.042 19.3004 104.923 18.3953 105.511 17.2493L102.948 16.038C102.229 17.6374 100.811 18.591 99.0488 18.591C98.0371 18.591 97.1394 18.2681 96.3723 17.6223C95.6052 16.9765 95.1161 16.135 94.9201 15.1011H106.164C106.294 12.7588 105.576 10.7227 104.303 9.3809C103.028 8.05418 101.152 7.24609 99.0638 7.24609ZM94.9185 13.1118C95.1144 12.0611 95.5867 11.2213 96.3388 10.5755C97.0891 9.94472 97.9869 9.62182 99.0638 9.62182C100.141 9.62182 101.055 9.94472 101.806 10.5755C102.556 11.2062 103.03 12.0611 103.226 13.1118H94.9185Z" fill="currentColor"></path></g><defs><linearGradient id="hume-logo-gradient-_R_4ppfitb_" x1="21.4334" y1="16.9446" x2="22.6817" y2="12.7375" gradientUnits="userSpaceOnUse"><stop offset="0.2656" stop-color="#FFB7B2"></stop><stop offset="0.5781" stop-color="#AB9EFC"></stop></linearGradient></defs></svg></div>
+</div></header>
+<main class="wrap">
+  <section id="queue"></section>
+  <section id="add" hidden></section>
+  <section id="acc" hidden></section>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+/* Static copy (GitHub Pages): data comes from files exported by scripts/build_static.py */
+const STATIC = document.querySelector('meta[name="static-data"]')?.content;
+const api = u => !STATIC ? u : u === "/api/config" ? STATIC + "config.json" : u === "/api/queue" ? STATIC + "queue.json"
+  : u === "/api/agreement" ? STATIC + "agreement.json" : STATIC + u.replace("/api/sample/", "sample/") + ".json";
+const audioUrl = id => STATIC ? `data/clips/saa/${id}.mp3` : `/audio/${id}`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const five = v => (v + 1).toFixed(1);  // Hume level 0..4 shown as 1..5
+const name = id => `Applicant ${Number(id.split("_")[1])}`;
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+const cap = s => String(s).replace(/\b\w/g, c => c.toUpperCase());
+let CFG, QUEUE, ROWS, SUM;
+const player = new Audio();
+const KEY = "screen-decisions-v1";
+const DEC = JSON.parse(localStorage.getItem(KEY) || "{}");
+
+function play(id, btn) {
+  if (player.dataset.id === id && !player.paused) { player.pause(); btn.classList.remove("on"); btn.textContent = "▶"; return; }
+  document.querySelectorAll(".play.on").forEach(b => { b.classList.remove("on"); b.textContent = "▶"; });
+  player.src = audioUrl(id); player.dataset.id = id; player.play();
+  btn.classList.add("on"); btn.textContent = "❚❚";
+  player.onended = () => { btn.classList.remove("on"); btn.textContent = "▶"; };
+}
+const playBtn = id => `<button class="play" aria-label="Play ${name(id)}" onclick="play('${id}', this)">▶</button>`;
+const bar = (v, note = "") => `<div class="scol"><div class="score"><div class="bar"><span style="width:${v / 4 * 100}%"></span><i style="left:${CFG.advance_at / 4 * 100}%"></i></div><span class="n">${five(v)}</span></div>${note}</div>`;
+// what a recruiter should listen for: share of listeners who would hear it (Hume yes/no answers)
+const listenFor = s => { const f = [];
+  if (s.mispronounced >= .5) f.push("mispronounced words");
+  if (s.hesitation >= .5) f.push("pauses mid-sentence");
+  return f.length ? `<div class="hint2">Listen for: ${f.join(" · ")}</div>` : ""; };
+const colhead = () => `<div class="colhead"><span class="ch-who">Applicant</span><span class="ch-score">Hume score: easy to understand (1–5)<span class="key"><i></i>${five(CFG.advance_at)}+ and few mispronounced words = advances automatically</span></span></div>`;
+
+/* ---------- Applicants ---------- */
+function decide(id, d) { if (d) DEC[id] = d; else delete DEC[id]; localStorage.setItem(KEY, JSON.stringify(DEC)); renderQueue(); }
+function renderQueue() {
+  const review = QUEUE.filter(q => q.decision === "REVIEW"), auto = QUEUE.filter(q => q.decision === "ADVANCE");
+  const left = review.filter(q => !DEC[q.id]).length;
+  const row = q => `<div class="row">
+      ${playBtn(q.id)}
+      <div class="who"><b>${name(q.id)}</b><span class="sub">${mmss(q.duration_s)}</span></div>
+      ${bar(q.signals.comprehensibility, listenFor(q.signals))}
+      ${DEC[q.id]
+        ? `<div class="done ${DEC[q.id] === "advance" ? "adv" : "rej"}">${DEC[q.id] === "advance" ? "✓ Advanced" : "✕ Not advanced"}<button class="link" onclick="decide('${q.id}')">Undo</button></div>`
+        : `<div class="acts"><button class="btn" onclick="decide('${q.id}','reject')">Reject</button><button class="btn dark" onclick="decide('${q.id}','advance')">Advance</button></div>`}
+    </div>`;
+  const autoRow = q => `<div class="row">${playBtn(q.id)}<div class="who"><b>${name(q.id)}</b><span class="sub">${mmss(q.duration_s)}</span></div>${bar(q.signals.comprehensibility)}<div class="done adv">✓ Advanced</div></div>`;
+  $("#queue").innerHTML = `
+    <div class="hero">
+      <div class="kicker">${new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</div>
+      <h1>${left ? `Good morning. ${left} applicant${left > 1 ? "s" : ""} to hear.` : "All done for today."}</h1>
+      <div class="stats">
+        <div class="stat"><b>${left}</b><span>to listen to</span></div>
+        <div class="stat"><b>${auto.length}</b><span>advanced automatically</span></div>
+        <div class="stat"><b>${QUEUE.length}</b><span>applied overnight</span></div>
+      </div>
+    </div>
+    <h2>Listen and decide</h2>
+    <div class="card">${colhead()}${review.map(row).join("")}</div>
+    <div class="card"><details><summary>Advanced automatically (${auto.length})</summary>${colhead()}${auto.map(autoRow).join("")}</details></div>
+  `;
+}
+
+/* ---------- Add applicant ---------- */
+const PASSAGES = [];
+function renderAdd() {
+  const off = "";
+  PASSAGES.push(QUEUE[0].script,
+    "Thank you for calling. My name is Sam, and I'll be helping you today. Can I start with the email address on your account? Thanks. I can see the order you placed on the twelfth. It shipped yesterday and should arrive by Friday.",
+    "I'm sorry the charge was higher than you expected. Let me walk you through it. The first amount is your monthly plan. The second is a one-time fee for the new phone. If you'd like, I can set up a reminder before your next bill.");
+  $("#add").innerHTML = `
+    <h1>Add applicant</h1>
+    <p class="sub" style="margin:0">The applicant reads the passage aloud. Applicants usually do this from a link; you can also record one here.</p>
+    <div class="grid">
+      <div class="card pad">
+        <div class="label">Passage <button class="link" id="next" ${off}>Another passage</button></div>
+        <textarea id="s" rows="3" ${off}></textarea>
+        <div class="line">
+          <button class="btn recbtn" id="rec" ${off}><span class="recdot"></span><span id="reclabel">Record</span></button>
+          <span class="timer" id="timer">0:00</span>
+          <label class="link" style="margin-left:auto">or upload a file<input type="file" id="f" accept=".wav,.mp3,audio/wav,audio/mpeg" hidden ${off}></label>
+        </div>
+        <audio id="prev" controls hidden></audio>
+        <div class="line"><button class="btn dark" id="go" style="width:100%" ${off}>Get result</button></div>
+        <div class="err" id="err"></div>
+      </div>
+      <div>
+        <div class="card pad" id="result"><div class="result sub" style="padding:40px 10px">The result shows here.</div></div>
+        <select id="pick"><option value="">Or open a past applicant…</option>${QUEUE.slice().sort((a, b) => a.id.localeCompare(b.id)).map(q => `<option value="${q.id}">${name(q.id)}</option>`).join("")}</select>
+      </div>
+    </div>`;
+  window.fitPassage = () => { const t = $("#s"); if (!t.offsetParent) return; t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; };
+  let i = 0; const next = () => { $("#s").value = PASSAGES[i++ % PASSAGES.length]; fitPassage(); }; next();
+  $("#s").oninput = fitPassage; addEventListener("resize", fitPassage);
+  $("#next").onclick = next;
+  $("#pick").onchange = async e => { if (e.target.value) showResult(await (await fetch(api(`/api/sample/${e.target.value}`))).json()); };
+  $("#f").onchange = e => { const f = e.target.files[0]; if (f) { FILE = f; const p = $("#prev"); p.src = URL.createObjectURL(f); p.hidden = false; } };
+  $("#rec").onclick = toggleRec; $("#go").onclick = submit;
+}
+function showResult(r) {
+  const adv = r.decision === "ADVANCE", s = r.signals;
+  $("#result").innerHTML = `<div class="result glow">
+      <div class="sub">${r.id ? name(r.id) : "Your recording"}</div>
+      <div class="verdict ${adv ? "adv" : "rev"}">${adv ? "✓ Advance" : "Listen and decide"}</div>
+      <div class="sub" style="margin-bottom:22px">${adv ? "Easy to understand." : s.comprehensibility >= CFG.advance_at ? "Easy to follow overall, but some words may be mispronounced." : "Parts may be hard to follow."}</div>
+      <div class="big">${five(s.comprehensibility)}</div>
+      <div class="sub">Hume score: easy to understand, out of 5</div>
+      <div class="facts">
+        <div><b>${Math.round(s.mispronounced * 100)}%</b><span>of listeners hear a mispronounced word</span></div>
+        <div><b>${Math.round(s.hesitation * 100)}%</b><span>hear pauses mid-sentence</span></div>
+      </div>
+      ${r.id ? `<audio controls src="${audioUrl(r.id)}"></audio>` : r.url ? `<audio controls src="${r.url}"></audio>` : ""}
+    </div>`;
+}
+
+function showOffline() {
+  const esc = t => t.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  const ctx = CFG.context_template.replace("<passage>", $("#s").value.trim());
+  $("#result").innerHTML = `<div class="result" style="text-align:left">
+      <div class="verdict rev" style="font-size:24px">Live scoring is off</div>
+      <div class="sub" style="margin:8px 0 18px">The Hume API key for this demo was turned off after submission, so new recordings can't be scored. Every result in this app is a real, stored Hume answer. Open a past applicant below to see one.</div>
+      <div class="label">This recording would be sent to Hume with</div>
+      <div class="sub" style="margin:6px 0 12px;white-space:pre-wrap">${esc(ctx)}</div>
+      <ol class="sub" style="margin:0;padding-left:20px">${CFG.questions.map(q => `<li>${esc(q.instructions)} <span style="opacity:.7">(${q.type === "score" ? "score 1–5" : "yes / no"})</span></li>`).join("")}</ol>
+      <audio controls src="${URL.createObjectURL(FILE)}" style="margin-top:16px"></audio>
+    </div>`;
+}
+
+/* recording -> 16 kHz mono WAV (Hume takes WAV/MP3) */
+let REC = null, FILE = null;
+async function toggleRec() {
+  $("#err").textContent = "";
+  if (REC) { REC.mr.stop(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); }
+  catch (e) { $("#err").textContent = "No microphone: " + e.message; return; }
+  const mr = new MediaRecorder(stream), chunks = [], t0 = Date.now();
+  REC = { mr, t: setInterval(() => { const s = (Date.now() - t0) / 1000; $("#timer").textContent = mmss(Math.floor(s)); if (s >= 120) mr.stop(); }, 250) };
+  mr.ondataavailable = e => e.data.size && chunks.push(e.data);
+  mr.onstop = async () => {
+    clearInterval(REC.t); REC = null; stream.getTracks().forEach(t => t.stop());
+    $("#rec").classList.remove("on"); $("#reclabel").textContent = "Record again";
+    try { const w = await toWav(new Blob(chunks, { type: mr.mimeType })); FILE = new File([w], "recording.wav", { type: "audio/wav" }); FILE.duration = w.duration;
+      const p = $("#prev"); p.src = URL.createObjectURL(w); p.hidden = false; }
+    catch (e) { $("#err").textContent = "Could not read the recording: " + e.message; }
+  };
+  mr.start(); FILE = null; $("#prev").hidden = true; $("#rec").classList.add("on"); $("#reclabel").textContent = "Stop";
+}
+async function toWav(blob, rate = 16000) {
+  const ctx = new AudioContext(); const buf = await ctx.decodeAudioData(await blob.arrayBuffer()); ctx.close();
+  const off = new OfflineAudioContext(1, Math.ceil(buf.duration * rate), rate);
+  const src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start();
+  const pcm = (await off.startRendering()).getChannelData(0);
+  const out = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+  const w = (o, s) => [...s].forEach((c, i) => out.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); out.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+  out.setUint32(24, rate, true); out.setUint32(28, rate * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true);
+  w(36, "data"); out.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 0x7fff, true);
+  const b = new Blob([out], { type: "audio/wav" }); b.duration = buf.duration; return b;
+}
+async function submit() {
+  $("#err").textContent = "";
+  if (REC) { $("#err").textContent = "Stop the recording first."; return; }
+  if (!FILE) { $("#err").textContent = "Record or upload the applicant first."; return; }
+  if (FILE.duration != null && FILE.duration < 1.5) { $("#err").textContent = "That recording is too short."; return; }
+  if (!CFG.live) return showOffline();
+  const fd = new FormData(); fd.append("file", FILE); fd.append("script", $("#s").value);
+  $("#go").disabled = true; $("#go").textContent = "Listening…";
+  try {
+    const r = await fetch("/api/ask", { method: "POST", body: fd }), j = await r.json();
+    if (!r.ok) throw new Error(j.detail || r.statusText);
+    j.url = URL.createObjectURL(FILE); showResult(j);
+  } catch (e) { $("#err").textContent = e.message; }
+  finally { $("#go").disabled = false; $("#go").textContent = "Get result"; }
+}
+
+/* ---------- Accuracy ---------- */
+function renderAcc() {
+  const R = SUM.rule, n = ROWS.length, mine = r => r.me.advance;
+  const tag = r => r.decision === "ADVANCE" ? `<span class="tag adv">Advanced</span>` : `<span class="tag rev">Sent to you</span>`;
+  const meTag = r => mine(r) ? `<span class="tag adv">Advance</span>` : `<span class="tag no">Not advance</span>`;
+  const differ = ROWS.filter(r => mine(r) !== (r.decision === "ADVANCE"));
+  const tr = r => `<tr><td>${playBtn(r.id)}</td><td>${name(r.id)}<div class="sub">${cap(r.native_language)} · ${cap(r.country)}</div></td>
+      <td class="num">${five(r.hume.comprehensibility)}</td><td>${tag(r)}</td><td class="num">${r.me.comprehensibility}</td><td>${meTag(r)}</td></tr>`;
+  const head = `<thead><tr><th></th><th>Applicant</th><th class="num">Hume: easy to understand</th><th>Screen</th><th class="num">Me: easy to understand</th><th>Me, blind</th></tr></thead>`;
+  const sorted = ROWS.slice().sort((a, b) => a.hume.comprehensibility - b.hume.comprehensibility);
+  $("#acc").innerHTML = `
+    <h1>Accuracy</h1>
+    <p class="sub" style="margin:0 0 4px">${n} applicants. I rated each recording blind, before seeing any Hume result.</p>
+    <div class="stats">
+      <div class="stat"><b>${R.advanced_but_saehee_would_not.length}</b><span>advanced that I would not</span></div>
+      <div class="stat"><b>${R.reviewed_but_saehee_would_advance.length}</b><span>sent to a recruiter that I would advance</span></div>
+      <div class="stat"><b>${R.advance} of ${n}</b><span>needed no recruiter time</span></div>
+    </div>
+    <h2>Where the screen and I differ</h2>
+    <div class="card"><table>${head}<tbody>${differ.map(tr).join("")}</tbody></table></div>
+    <div class="card"><details><summary>All ${n} applicants</summary><table>${head}<tbody>${sorted.map(tr).join("")}</tbody></table></details></div>`;
+}
+
+/* ---------- boot ---------- */
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
+  for (const id of ["queue", "add", "acc"]) $("#" + id).hidden = id !== b.dataset.tab;
+  player.pause(); document.querySelectorAll(".play.on").forEach(x => { x.classList.remove("on"); x.textContent = "▶"; });
+  history.replaceState(null, "", "#" + b.dataset.tab);
+  if (b.dataset.tab === "add") window.fitPassage?.();
+});
+(async () => {
+  let A; [CFG, QUEUE, A] = await Promise.all(["/api/config", "/api/queue", "/api/agreement"].map(u => fetch(api(u)).then(r => r.json())));
+  ROWS = A.rows; SUM = A.summary;
+  renderQueue(); renderAdd(); renderAcc();
+  const t = location.hash.slice(1); if (t) document.querySelector(`nav button[data-tab="${t}"]`)?.click();
+})();
+</script>
+</body>
+</html>
