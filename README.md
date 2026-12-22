@@ -105,7 +105,7 @@ Three views:
 2. **Add applicant (upload & ask).** Record or upload a file and get every answer's probabilities.
 3. **Accuracy (agreement).** My labels next to the model's, with the disagreements listed first.
 
-Everything except a live upload is served from the cached responses in `data/results/`, so the app keeps working after the API key is disabled. Without a key, Add applicant still records or uploads, shows the exact request it would send to Hume, and opens the stored results for the 34 applicants.
+Everything except a live upload is served from the cached responses in `data/results/`, so the app keeps working after the API key is disabled. Without a key, Add applicant still records or uploads, but shows random demo numbers under a banner that says so; the stored results for the 34 applicants are real.
 
 The hosted app is a static copy of the same page on GitHub Pages, built by [scripts/build_static.py](scripts/build_static.py): it writes `index.html` and the API's answers as files in `data/app/`. Live scoring needs the server below and a key.
 

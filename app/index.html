@@ -111,6 +111,8 @@ td .play { width: 38px; height: 38px; font-size: 12px; }
 .tag.adv { background: #b9f8cf; color: #0d542b; }
 .tag.rev { background: #ede9fe; color: #4b3a8a; }
 .tag.no { background: #ffdbdb; color: #8a1c1c; }
+.dummy { background: #1b1918; color: #fdfdfc; border-radius: 16px; padding: 16px 20px; margin-bottom: 14px; font-size: 15px; line-height: 1.45; }
+.dummy b { display: block; font-size: 19px; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -229,7 +231,9 @@ function renderAdd() {
 }
 function showResult(r) {
   const adv = r.decision === "ADVANCE", s = r.signals;
-  $("#result").innerHTML = `<div class="result glow">
+  $("#result").innerHTML = `${r.dummy ? `<div class="dummy"><b>Random demo numbers, not a Hume result.</b>
+      The Hume API key was turned off after submission, so new recordings get made-up scores to show how the card works.
+      Open a past applicant below for real results.</div>` : ""}<div class="result glow">
       <div class="sub">${r.id ? name(r.id) : "Your recording"}</div>
       <div class="verdict ${adv ? "adv" : "rev"}">${adv ? "✓ Advance" : "Listen and decide"}</div>
       <div class="sub" style="margin-bottom:22px">${adv ? "Easy to understand." : s.comprehensibility >= CFG.advance_at ? "Easy to follow overall, but some words may be mispronounced." : "Parts may be hard to follow."}</div>
@@ -244,16 +248,11 @@ function showResult(r) {
 }
 
 function showOffline() {
-  const esc = t => t.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const ctx = CFG.context_template.replace("<passage>", $("#s").value.trim());
-  $("#result").innerHTML = `<div class="result" style="text-align:left">
-      <div class="verdict rev" style="font-size:24px">Live scoring is off</div>
-      <div class="sub" style="margin:8px 0 18px">The Hume API key for this demo was turned off after submission, so new recordings can't be scored. Every result in this app is a real, stored Hume answer. Open a past applicant below to see one.</div>
-      <div class="label">This recording would be sent to Hume with</div>
-      <div class="sub" style="margin:6px 0 12px;white-space:pre-wrap">${esc(ctx)}</div>
-      <ol class="sub" style="margin:0;padding-left:20px">${CFG.questions.map(q => `<li>${esc(q.instructions)} <span style="opacity:.7">(${q.type === "score" ? "score 1–5" : "yes / no"})</span></li>`).join("")}</ol>
-      <audio controls src="${URL.createObjectURL(FILE)}" style="margin-top:16px"></audio>
-    </div>`;
+  /* No key after submission: same card, random numbers, labeled as such */
+  const rnd = (a, b) => +(a + Math.random() * (b - a)).toFixed(3);
+  const sig = { comprehensibility: rnd(0.8, 3.8), mispronounced: rnd(0, 1), hesitation: rnd(0, 1) };
+  const adv = sig.comprehensibility >= CFG.advance_at && sig.mispronounced < CFG.mispronounced_max;
+  showResult({ id: null, dummy: true, signals: sig, decision: adv ? "ADVANCE" : "REVIEW", url: URL.createObjectURL(FILE) });
 }
 
 /* recording -> 16 kHz mono WAV (Hume takes WAV/MP3) */
