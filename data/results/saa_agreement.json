@@ -1,0 +1,95 @@
+{
+ "n": 34,
+ "saehee_comprehensibility_vs_accent": -0.76,
+ "hume_comprehensibility_vs_accent": -0.85,
+ "spearman_with_saehee_comprehensibility": {
+  "hume_comprehensibility": {
+   "rho": 0.69,
+   "ci95": [
+    0.42,
+    0.84
+   ]
+  },
+  "hume_v2_comprehensibility": {
+   "rho": 0.66,
+   "ci95": [
+    0.4,
+    0.82
+   ]
+  },
+  "hume_v2_caller_understands": {
+   "rho": 0.63,
+   "ci95": [
+    0.34,
+    0.82
+   ]
+  },
+  "hume_fluency": {
+   "rho": 0.65,
+   "ci95": [
+    0.36,
+    0.84
+   ]
+  },
+  "hume_mispronounced": {
+   "rho": 0.6,
+   "ci95": [
+    0.29,
+    0.8
+   ]
+  },
+  "hume_hesitation": {
+   "rho": 0.62,
+   "ci95": [
+    0.35,
+    0.81
+   ]
+  },
+  "hume_accent": {
+   "rho": 0.61,
+   "ci95": [
+    0.3,
+    0.82
+   ]
+  },
+  "wer_whisper-large-v3": {
+   "rho": 0.48,
+   "ci95": [
+    0.15,
+    0.74
+   ]
+  },
+  "wer_whisper-base.en": {
+   "rho": 0.66,
+   "ci95": [
+    0.42,
+    0.84
+   ]
+  }
+ },
+ "spearman_hume_accent_vs_saehee_accent": 0.57,
+ "auc_saehee_advance": {
+  "hume_comprehensibility": 0.95,
+  "hume_v2_comprehensibility": 0.94,
+  "hume_v2_caller_understands": 0.97,
+  "hume_fluency": 0.97,
+  "hume_mispronounced": 0.97,
+  "hume_hesitation": 0.93,
+  "hume_accent": 0.95,
+  "wer_whisper-large-v3": 0.8,
+  "wer_whisper-base.en": 0.91
+ },
+ "rule": {
+  "advance_at": 2.3,
+  "mispronounced_max": 0.65,
+  "advance": 26,
+  "recruiter_review": 8,
+  "advanced_but_saehee_would_not": [],
+  "reviewed_but_saehee_would_advance": [
+   "cand_01",
+   "cand_13",
+   "cand_24",
+   "cand_33"
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "id": "cand_25",
+ "script": "Please call Stella. Ask her to bring these things with her from the store: six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob. We also need a small plastic snake and a big toy frog for the kids. She can scoop these things into three red bags, and we will go meet her Wednesday at the train station.",
+ "file": "arabic29.mp3",
+ "group": "other L2",
+ "native_language": "arabic",
+ "country": "qatar",
+ "city": "doha",
+ "age": 19.0,
+ "gender": "male",
+ "onset_age": 17.0,
+ "length_of_residence": 0.3,
+ "duration_s": 35.6,
+ "context": "A job applicant for a phone customer-support role serving US callers reads a passage aloud for a spoken English screening. Many applicants speak English with the accent of their own country; an accent alone is not a problem. What matters is whether callers can follow them. One speaker.\nPassage: Please call Stella. Ask her to bring these things with her from the store: six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob. We also need a small plastic snake and a big toy frog for the kids. She can scoop these things into three red bags, and we will go meet her Wednesday at the train station.",
+ "response": {
+  "run_id": "01a297cd-058b-70c4-a6d3-88f51b388bb2",
+  "answers": {
+   "comprehensibility": {
+    "type": "score",
+    "score": 1.797,
+    "confidence": 0.4677,
+    "probabilities": {
+     "0": 0.0591,
+     "1": 0.3027,
+     "2": 0.4509,
+     "3": 0.1566,
+     "4": 0.0306
+    },
+    "legend": {
+     "0": "Not at all",
+     "1": "2",
+     "2": "3",
+     "3": "4",
+     "4": "Extremely"
+    }
+   },
+   "caller_understands": {
+    "type": "noul",
+    "noul": 0.2847
+   },
+   "accent": {
+    "type": "score",
+    "score": 2.7611,
+    "confidence": 0.5097,
+    "probabilities": {
+     "0": 0.0232,
+     "1": 0.014,
+     "2": 0.3161,
+     "3": 0.472,
+     "4": 0.1747
+    },
+    "legend": {
+     "0": "No accent",
+     "1": "Slight",
+     "2": "Moderate",
+     "3": "Strong",
+     "4": "Very strong"
+    }
+   }
+  },
+  "received": {
+   "input_tokens": 3262
+  }
+ }
+}

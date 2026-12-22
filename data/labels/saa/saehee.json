@@ -1,0 +1,274 @@
+{
+ "cand_29": {
+  "id": "cand_29",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "british-ish accent",
+  "labeled_at": "2026-12-21T08:32:18.903195+00:00"
+ },
+ "cand_16": {
+  "id": "cand_16",
+  "comprehensibility": 4,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:32:03.197811+00:00"
+ },
+ "cand_34": {
+  "id": "cand_34",
+  "comprehensibility": 5,
+  "accent": 1,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:32:07.375941+00:00"
+ },
+ "cand_17": {
+  "id": "cand_17",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:32:58.721226+00:00"
+ },
+ "cand_30": {
+  "id": "cand_30",
+  "comprehensibility": 4,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:33:18.316844+00:00"
+ },
+ "cand_21": {
+  "id": "cand_21",
+  "comprehensibility": 2,
+  "accent": 4,
+  "advance": false,
+  "note": "has trouble reading, lots of mispronunciation.",
+  "labeled_at": "2026-12-21T08:33:59.788750+00:00"
+ },
+ "cand_07": {
+  "id": "cand_07",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "british",
+  "labeled_at": "2026-12-21T08:34:08.812963+00:00"
+ },
+ "cand_28": {
+  "id": "cand_28",
+  "comprehensibility": 5,
+  "accent": 1,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:34:14.430152+00:00"
+ },
+ "cand_18": {
+  "id": "cand_18",
+  "comprehensibility": 4,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:34:20.560691+00:00"
+ },
+ "cand_27": {
+  "id": "cand_27",
+  "comprehensibility": 2,
+  "accent": 3,
+  "advance": false,
+  "note": "cant tell if this person has an accent or just has a issue with pronunciation. lisps a lot",
+  "labeled_at": "2026-12-21T08:35:25.075520+00:00"
+ },
+ "cand_15": {
+  "id": "cand_15",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:35:30.897013+00:00"
+ },
+ "cand_12": {
+  "id": "cand_12",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:35:33.549063+00:00"
+ },
+ "cand_33": {
+  "id": "cand_33",
+  "comprehensibility": 3,
+  "accent": 3,
+  "advance": true,
+  "note": "has an accent but also seems like this person has a slight problem with pronunciation. not too strong to not proceed",
+  "labeled_at": "2026-12-21T08:36:21.377739+00:00"
+ },
+ "cand_32": {
+  "id": "cand_32",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:36:23.702697+00:00"
+ },
+ "cand_05": {
+  "id": "cand_05",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "almost sounds like an british voice actor",
+  "labeled_at": "2026-12-21T08:36:51.888917+00:00"
+ },
+ "cand_22": {
+  "id": "cand_22",
+  "comprehensibility": 5,
+  "accent": 1,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:36:54.164142+00:00"
+ },
+ "cand_10": {
+  "id": "cand_10",
+  "comprehensibility": 5,
+  "accent": 1,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:36:55.254334+00:00"
+ },
+ "cand_11": {
+  "id": "cand_11",
+  "comprehensibility": 2,
+  "accent": 4,
+  "advance": false,
+  "note": "misses plural form sometimes, mispronunces 'meet' to 'met', etc. so do not advance to next round",
+  "labeled_at": "2026-12-21T08:38:24.363509+00:00"
+ },
+ "cand_23": {
+  "id": "cand_23",
+  "comprehensibility": 4,
+  "accent": 3,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:38:27.243883+00:00"
+ },
+ "cand_14": {
+  "id": "cand_14",
+  "comprehensibility": 4,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:38:40.807659+00:00"
+ },
+ "cand_02": {
+  "id": "cand_02",
+  "comprehensibility": 3,
+  "accent": 2,
+  "advance": true,
+  "note": "voice sounds very unstable, maybe because he is rushing. makes it hard to listen to.",
+  "labeled_at": "2026-12-21T08:39:12.171258+00:00"
+ },
+ "cand_01": {
+  "id": "cand_01",
+  "comprehensibility": 3,
+  "accent": 3,
+  "advance": true,
+  "note": "sounds very old (slow voice, etc) but would be ageism to not advance? if i didnt have to worry about ageism i would not proceed this candidate to next round",
+  "labeled_at": "2026-12-21T08:40:30.409679+00:00"
+ },
+ "cand_13": {
+  "id": "cand_13",
+  "comprehensibility": 4,
+  "accent": 3,
+  "advance": true,
+  "note": "strong indian accent but tries to pronunce each word with clarity, which makes it easier to understand",
+  "labeled_at": "2026-12-21T08:41:34.906911+00:00"
+ },
+ "cand_08": {
+  "id": "cand_08",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:41:41.616091+00:00"
+ },
+ "cand_03": {
+  "id": "cand_03",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:41:43.443638+00:00"
+ },
+ "cand_19": {
+  "id": "cand_19",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:41:48.791831+00:00"
+ },
+ "cand_25": {
+  "id": "cand_25",
+  "comprehensibility": 3,
+  "accent": 4,
+  "advance": false,
+  "note": "has problem reading (slow, makes mistakes) and mispronounces (he-er instead of her). but i am not sure if this should be part of the accent or mispronunciation? ",
+  "labeled_at": "2026-12-21T08:43:01.290914+00:00"
+ },
+ "cand_04": {
+  "id": "cand_04",
+  "comprehensibility": 5,
+  "accent": 1,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:43:03.616691+00:00"
+ },
+ "cand_20": {
+  "id": "cand_20",
+  "comprehensibility": 4,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:43:12.858207+00:00"
+ },
+ "cand_09": {
+  "id": "cand_09",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "southern accent, subtle",
+  "labeled_at": "2026-12-21T08:43:15.282650+00:00"
+ },
+ "cand_24": {
+  "id": "cand_24",
+  "comprehensibility": 4,
+  "accent": 2,
+  "advance": true,
+  "note": "deducted understandability for making mistakes reading",
+  "labeled_at": "2026-12-21T08:43:16.007403+00:00"
+ },
+ "cand_26": {
+  "id": "cand_26",
+  "comprehensibility": 3,
+  "accent": 3,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:43:16.962333+00:00"
+ },
+ "cand_06": {
+  "id": "cand_06",
+  "comprehensibility": 4,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:43:17.990180+00:00"
+ },
+ "cand_31": {
+  "id": "cand_31",
+  "comprehensibility": 5,
+  "accent": 2,
+  "advance": true,
+  "note": "",
+  "labeled_at": "2026-12-21T08:31:35.753112+00:00"
+ }
+}

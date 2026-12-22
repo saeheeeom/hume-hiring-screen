@@ -1,0 +1,88 @@
+{
+ "id": "cand_17",
+ "script": "Please call Stella. Ask her to bring these things with her from the store: six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob. We also need a small plastic snake and a big toy frog for the kids. She can scoop these things into three red bags, and we will go meet her Wednesday at the train station.",
+ "file": "urdu18.mp3",
+ "group": "offshore/nearshore support",
+ "native_language": "urdu",
+ "country": "india",
+ "city": "hyderabad",
+ "age": 24.0,
+ "gender": "male",
+ "onset_age": 9.0,
+ "length_of_residence": 0.8,
+ "duration_s": 28.5,
+ "context": "A job applicant for a phone customer-support role serving US callers reads a passage aloud for a spoken English screening. One speaker.\nPassage: Please call Stella. Ask her to bring these things with her from the store: six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob. We also need a small plastic snake and a big toy frog for the kids. She can scoop these things into three red bags, and we will go meet her Wednesday at the train station.",
+ "response": {
+  "run_id": "01a297c7-13d0-707e-87b7-fde6ef175225",
+  "answers": {
+   "comprehensibility": {
+    "type": "score",
+    "score": 2.5157,
+    "confidence": 0.3906,
+    "probabilities": {
+     "0": 0.0093,
+     "1": 0.1188,
+     "2": 0.3422,
+     "3": 0.4062,
+     "4": 0.1235
+    },
+    "legend": {
+     "0": "Not at all",
+     "1": "2",
+     "2": "3",
+     "3": "4",
+     "4": "Extremely"
+    }
+   },
+   "accent": {
+    "type": "score",
+    "score": 1.9499,
+    "confidence": 0.3963,
+    "probabilities": {
+     "0": 0.1029,
+     "1": 0.1815,
+     "2": 0.4372,
+     "3": 0.2198,
+     "4": 0.0587
+    },
+    "legend": {
+     "0": "No accent",
+     "1": "Slight",
+     "2": "Moderate",
+     "3": "Strong",
+     "4": "Very strong"
+    }
+   },
+   "fluency": {
+    "type": "score",
+    "score": 2.3734,
+    "confidence": 0.4333,
+    "probabilities": {
+     "0": 0.0158,
+     "1": 0.1217,
+     "2": 0.4149,
+     "3": 0.3685,
+     "4": 0.0791
+    },
+    "legend": {
+     "0": "Not at all",
+     "1": "2",
+     "2": "3",
+     "3": "4",
+     "4": "Extremely"
+    }
+   },
+   "mispronounced": {
+    "type": "noul",
+    "noul": 0.433
+   },
+   "hesitation": {
+    "type": "noul",
+    "noul": 0.2631
+   }
+  },
+  "received": {
+   "input_tokens": 2822
+  }
+ }
+}

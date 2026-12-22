@@ -1,0 +1,27 @@
+{
+ "id": "cand_21",
+ "script": "Please call Stella. Ask her to bring these things with her from the store: six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob. We also need a small plastic snake and a big toy frog for the kids. She can scoop these things into three red bags, and we will go meet her Wednesday at the train station.",
+ "file": "igbo1.mp3",
+ "group": "offshore/nearshore support",
+ "native_language": "igbo",
+ "country": "nigeria",
+ "city": "imo state",
+ "age": 23.0,
+ "gender": "female",
+ "onset_age": 12.0,
+ "length_of_residence": 0.4,
+ "duration_s": 39.7,
+ "context": "A job applicant for a phone customer-support role serving US callers reads a passage aloud for a spoken English screening. One speaker.\nPassage: Please call Stella. Ask her to bring these things with her from the store: six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob. We also need a small plastic snake and a big toy frog for the kids. She can scoop these things into three red bags, and we will go meet her Wednesday at the train station.",
+ "response": {
+  "run_id": "01a29d0b-7f16-73d2-9997-46ef279cdbe6",
+  "answers": {
+   "hard_word": {
+    "type": "span",
+    "spans": []
+   }
+  },
+  "received": {
+   "input_tokens": 3483
+  }
+ }
+}

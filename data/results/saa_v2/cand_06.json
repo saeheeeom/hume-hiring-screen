@@ -1,0 +1,65 @@
+{
+ "id": "cand_06",
+ "script": "Please call Stella. Ask her to bring these things with her from the store: six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob. We also need a small plastic snake and a big toy frog for the kids. She can scoop these things into three red bags, and we will go meet her Wednesday at the train station.",
+ "file": "english354.mp3",
+ "group": "native English",
+ "native_language": "english",
+ "country": "new zealand",
+ "city": "christchurch",
+ "age": 23.0,
+ "gender": "female",
+ "onset_age": 0.0,
+ "length_of_residence": 22.0,
+ "duration_s": 21.9,
+ "context": "A job applicant for a phone customer-support role serving US callers reads a passage aloud for a spoken English screening. Many applicants speak English with the accent of their own country; an accent alone is not a problem. What matters is whether callers can follow them. One speaker.\nPassage: Please call Stella. Ask her to bring these things with her from the store: six spoons of fresh snow peas, five thick slabs of blue cheese, and maybe a snack for her brother Bob. We also need a small plastic snake and a big toy frog for the kids. She can scoop these things into three red bags, and we will go meet her Wednesday at the train station.",
+ "response": {
+  "run_id": "01a297cd-0cb0-77b7-9680-7ab393838133",
+  "answers": {
+   "comprehensibility": {
+    "type": "score",
+    "score": 2.5416,
+    "confidence": 0.4103,
+    "probabilities": {
+     "0": 0.0125,
+     "1": 0.1195,
+     "2": 0.3065,
+     "3": 0.4368,
+     "4": 0.1246
+    },
+    "legend": {
+     "0": "Not at all",
+     "1": "2",
+     "2": "3",
+     "3": "4",
+     "4": "Extremely"
+    }
+   },
+   "caller_understands": {
+    "type": "noul",
+    "noul": 0.7852
+   },
+   "accent": {
+    "type": "score",
+    "score": 1.6658,
+    "confidence": 0.3551,
+    "probabilities": {
+     "0": 0.1765,
+     "1": 0.2009,
+     "2": 0.4383,
+     "3": 0.1487,
+     "4": 0.0355
+    },
+    "legend": {
+     "0": "No accent",
+     "1": "Slight",
+     "2": "Moderate",
+     "3": "Strong",
+     "4": "Very strong"
+    }
+   }
+  },
+  "received": {
+   "input_tokens": 2129
+  }
+ }
+}

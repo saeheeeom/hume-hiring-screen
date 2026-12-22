@@ -1,0 +1,35 @@
+applicant,native_language,country,my_easy_to_understand_1to5,my_accent_1to5,my_decision,hume_easy_to_understand_1to5,hume_p_mispronounced,screen_decision,agrees_with_me,hume_accent_1to5,hume_fluency_1to5,hume_p_hesitation,hume_v2_easy_to_understand_1to5,hume_v2_p_caller_understands,wer_whisper-large-v3,wer_whisper-base.en,my_note
+Applicant 10,english,usa,5.0,1.0,advance,4.29,0.08,advance,True,1.67,4.17,0.01,4.18,0.94,0.0,0.0,
+Applicant 5,english,south africa,5.0,2.0,advance,4.27,0.07,advance,True,1.99,4.13,0.01,4.13,0.92,0.01,0.06,almost sounds like an british voice actor
+Applicant 9,english,usa,5.0,2.0,advance,4.16,0.14,advance,True,1.68,4.09,0.01,4.1,0.96,0.0,0.04,"southern accent, subtle"
+Applicant 7,english,australia,5.0,2.0,advance,4.09,0.05,advance,True,1.95,4.16,0.01,4.06,0.92,0.0,0.0,british
+Applicant 4,english,ireland,5.0,1.0,advance,4.02,0.21,advance,True,3.06,4.03,0.03,3.88,0.8,0.0,0.06,
+Applicant 23,mandarin,china,4.0,3.0,advance,3.92,0.2,advance,True,2.27,3.81,0.03,3.87,0.89,0.04,0.04,
+Applicant 8,english,uk,5.0,2.0,advance,3.91,0.35,advance,True,3.15,3.91,0.02,3.75,0.81,0.03,0.1,
+Applicant 3,english,india,5.0,2.0,advance,3.9,0.24,advance,True,2.38,3.77,0.02,3.83,0.89,0.01,0.01,
+Applicant 2,english,singapore,3.0,2.0,advance,3.89,0.21,advance,True,2.26,3.91,0.03,3.83,0.86,0.06,0.16,"voice sounds very unstable, maybe because he is rushing. makes it hard to listen to."
+Applicant 12,tagalog,philippines,5.0,2.0,advance,3.87,0.26,advance,True,2.65,3.67,0.02,3.79,0.87,0.0,0.04,
+Applicant 19,spanish,colombia,5.0,2.0,advance,3.8,0.27,advance,True,2.62,3.77,0.43,3.66,0.85,0.03,0.04,
+Applicant 31,russian,kazakhstan,5.0,2.0,advance,3.78,0.25,advance,True,2.61,3.78,0.02,3.68,0.82,0.04,0.06,
+Applicant 22,igbo,nigeria,5.0,1.0,advance,3.74,0.21,advance,True,2.68,3.77,0.03,3.64,0.83,0.0,0.06,
+Applicant 34,portuguese,brazil,5.0,1.0,advance,3.71,0.44,advance,True,2.44,3.52,0.14,3.56,0.78,0.03,0.03,
+Applicant 15,bengali,bangladesh,5.0,2.0,advance,3.68,0.29,advance,True,2.63,3.52,0.05,3.57,0.78,0.01,0.06,
+Applicant 30,korean,south korea,4.0,2.0,advance,3.68,0.63,advance,True,2.58,3.68,0.05,3.61,0.69,0.07,0.14,
+Applicant 14,telugu,india,4.0,2.0,advance,3.62,0.29,advance,True,2.9,3.67,0.04,3.59,0.77,0.0,0.12,
+Applicant 28,vietnamese,vietnam,5.0,1.0,advance,3.55,0.55,advance,True,2.67,3.54,0.23,3.41,0.69,0.0,0.07,
+Applicant 6,english,new zealand,4.0,2.0,advance,3.55,0.18,advance,True,2.4,3.76,0.04,3.54,0.79,0.0,0.03,
+Applicant 29,korean,south korea,5.0,2.0,advance,3.53,0.48,advance,True,2.65,3.58,0.06,3.54,0.73,0.03,0.09,british-ish accent
+Applicant 20,spanish,el salvador,4.0,2.0,advance,3.52,0.45,advance,True,3.14,3.47,0.35,3.41,0.77,0.07,0.09,
+Applicant 26,arabic,saudi arabia,3.0,3.0,advance,3.52,0.32,advance,True,3.17,3.38,0.07,3.52,0.8,0.03,0.13,
+Applicant 17,urdu,india,5.0,2.0,advance,3.52,0.43,advance,True,2.95,3.37,0.26,3.48,0.76,0.0,0.1,
+Applicant 32,russian,russia,5.0,2.0,advance,3.5,0.31,advance,True,2.78,3.59,0.03,3.42,0.71,0.0,0.06,
+Applicant 16,marathi,india,4.0,2.0,advance,3.43,0.34,advance,True,3.04,3.48,0.18,3.32,0.73,0.06,0.06,
+Applicant 18,spanish,colombia,4.0,2.0,advance,3.35,0.42,advance,True,3.12,3.4,0.07,3.3,0.65,0.0,0.07,
+Applicant 11,tagalog,philippines,2.0,4.0,do not advance,3.26,0.67,recruiter review,True,3.72,3.23,0.2,3.33,0.62,0.0,0.1,"misses plural form sometimes, mispronunces 'meet' to 'met', etc. so do not advance to next round"
+Applicant 24,mandarin,taiwan,4.0,2.0,advance,3.24,0.69,recruiter review,False,3.36,3.15,0.38,3.18,0.56,0.03,0.09,deducted understandability for making mistakes reading
+Applicant 33,portuguese,angola,3.0,3.0,advance,3.15,0.74,recruiter review,False,3.39,3.06,0.55,3.16,0.68,0.04,0.16,has an accent but also seems like this person has a slight problem with pronunciation. not too strong to not proceed
+Applicant 21,igbo,nigeria,2.0,4.0,do not advance,3.03,0.93,recruiter review,True,3.68,2.98,0.92,3.03,0.34,0.25,0.46,"has trouble reading, lots of mispronunciation."
+Applicant 13,hindi,india,4.0,3.0,advance,3.0,0.64,recruiter review,False,3.74,3.03,0.14,3.08,0.43,0.06,0.12,"strong indian accent but tries to pronunce each word with clarity, which makes it easier to understand"
+Applicant 1,english,jamaica,3.0,3.0,advance,2.96,0.8,recruiter review,False,4.14,3.02,0.32,2.97,0.35,0.0,0.06,"sounds very old (slow voice, etc) but would be ageism to not advance? if i didnt have to worry about ageism i would not proceed this candidate to next round"
+Applicant 27,vietnamese,vietnam,2.0,3.0,do not advance,2.7,0.99,recruiter review,True,3.9,2.55,0.5,2.75,0.23,0.07,0.3,cant tell if this person has an accent or just has a issue with pronunciation. lisps a lot
+Applicant 25,arabic,qatar,3.0,4.0,do not advance,2.69,0.91,recruiter review,True,3.79,2.56,0.67,2.8,0.28,0.09,0.13,"has problem reading (slow, makes mistakes) and mispronounces (he-er instead of her). but i am not sure if this should be part of the accent or mispronunciation? "

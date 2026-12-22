@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blind labels: hiring screen</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #191919; }
+  .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
+  audio { width: 100%; margin: 10px 0; }
+  .script { background: #f6f6f4; padding: 10px 14px; border-radius: 6px; font-size: 14px; }
+  fieldset { border: 0; padding: 0; margin: 14px 0; }
+  legend { font-weight: 600; margin-bottom: 4px; }
+  .scale label { display: inline-block; margin-right: 10px; }
+  .hint { color: #666; font-size: 13px; }
+  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid #2f5f8f; background: #2f5f8f; color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: #2f5f8f; }
+  .nav { display: flex; gap: 8px; align-items: center; }
+  .saved { color: #2f7f4f; }
+  textarea { width: 100%; font: inherit; }
+  table { font-size: 13px; border-collapse: collapse; } td { padding: 3px 8px; vertical-align: top; }
+</style>
+</head>
+<body>
+<h2>Spoken-English hiring screen: blind labels</h2>
+<div class="card">
+  <details open><summary><b>How to rate</b> (rate the two scales separately)</summary>
+    <p>Imagine this person is applying for a <b>phone customer-support job</b> with US customers. Everyone reads the same paragraph.</p>
+    <table>
+      <tr><td><b>Easy to understand</b></td><td>How much effort does it take you to understand them? 1 = very hard, 5 = effortless. Ignore the accent itself; ask only whether you can follow.</td></tr>
+      <tr><td><b>Accent strength</b></td><td>How different does this sound from the English you are used to? 1 = no noticeable accent, 5 = very strong accent. Any accent counts, regional native accents too. Not a judgment of quality.</td></tr>
+      <tr><td><b>Advance?</b></td><td>Would you move this candidate to the next round for phone support, based only on how well US callers would understand them?</td></tr>
+    </table>
+    <p class="hint">Go with your first impression. One listen is enough for most clips.</p>
+  </details>
+</div>
+<div id="app"></div>
+<script>
+const rater = new URLSearchParams(location.search).get("rater") || "saehee";
+let clips = [], i = 0;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function load() { clips = await (await fetch(`/api/clips?rater=${rater}`)).json(); i = Math.max(0, clips.findIndex(c => !c.label)); render(); }
+function scale(name, v, lo, hi) {
+  return `<div class="scale">${[1,2,3,4,5].map(n => `<label><input type="radio" name="${name}" value="${n}" ${v === n ? "checked" : ""} required> ${n}</label>`).join("")}
+    <span class="hint">${lo} … ${hi}</span></div>`;
+}
+function yn(name, v) {
+  return `<label><input type="radio" name="${name}" value="true" ${v === true ? "checked" : ""} required> Yes</label>
+          <label><input type="radio" name="${name}" value="false" ${v === false ? "checked" : ""}> No</label>`;
+}
+function render() {
+  if (i >= clips.length) i = clips.length - 1;
+  const c = clips[i], l = c.label || {}, done = clips.filter(x => x.label).length;
+  document.getElementById("app").innerHTML = `
+  <p class="hint">${done} of ${clips.length} labeled ${done === clips.length ? "· <b>all clips labeled</b>" : ""}</p>
+  <form id="f" class="card">
+    <div class="nav">
+      <button type="button" class="secondary" onclick="go(-1)">&larr; Prev</button>
+      <b>Clip ${c.n} of ${clips.length}</b>
+      <button type="button" class="secondary" onclick="go(1)">Next &rarr;</button>
+      <span class="saved">${c.label ? "saved" : ""}</span>
+    </div>
+    <audio controls autoplay src="/audio/${c.id}"></audio>
+    <div class="script">${esc(c.script)}</div>
+    <fieldset><legend>Easy to understand</legend>${scale("comprehensibility", l.comprehensibility, "1 very hard", "5 effortless")}</fieldset>
+    <fieldset><legend>Accent strength</legend>${scale("accent", l.accent, "1 none noticeable", "5 very strong")}</fieldset>
+    <fieldset><legend>Advance to the next round for phone support?</legend>${yn("advance", l.advance)}</fieldset>
+    <fieldset><legend>Note (optional)</legend><textarea name="note" rows="2">${esc(l.note || "")}</textarea></fieldset>
+    <button>Save and next</button>
+  </form>`;
+  document.getElementById("f").onsubmit = save;
+}
+function go(d) { i = Math.min(clips.length - 1, Math.max(0, i + d)); render(); }
+async function save(e) {
+  e.preventDefault();
+  const f = new FormData(e.target), c = clips[i];
+  const body = { rater, id: c.id, comprehensibility: +f.get("comprehensibility"), accent: +f.get("accent"),
+                 advance: f.get("advance") === "true", note: f.get("note") || "" };
+  const r = await fetch("/api/label", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) { alert((await r.json()).detail); return; }
+  c.label = body;
+  const next = clips.findIndex((x, j) => j > i && !x.label);
+  i = next >= 0 ? next : Math.min(i + 1, clips.length - 1);
+  render();
+}
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+
+.venv/
+__pycache__/
+*.pyc
+
+# raw Speech Accent Archive download, only needed to rebuild the clip set
+data/raw/
